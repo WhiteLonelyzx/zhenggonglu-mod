@@ -30,7 +30,7 @@
 | `docs\02-补丁说明.md` | 每个补丁的前后对比与验证方式 |
 | `build\` | patched / aligned / signed 中间产物 |
 
-## 补丁清单（16 条）
+## 补丁清单（18 条）
 
 | 编号 | 目标 | 效果 |
 |---|---|---|
@@ -51,6 +51,8 @@
 | N1 | AndroidManifest | `android:largeHeap="true"` |
 | N2 | Capacitor | `useLegacyBridge: false` |
 | N3 | Capacitor | `allowNavigation` 从 `*` 收紧到自有域，阻断任意跳转 |
+| P15 | `Sx()` OTA 检查器 | 停用启动时的 `/ota/get_version` 检查，不再弹「必须更新」（顺带关掉热更新与 OTA 回滚备份） |
+| P16 | `wx()` 版本闸门 | 恒返回 false，init 阶段不再返回 `updateRequired` 挡整页 |
 | N4 | AndroidManifest | 移除 Sentry 的 3 个启动 provider |
 
 ## 繁转简
