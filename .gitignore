@@ -1,0 +1,11 @@
+# 原始包与成品不进仓库（走 Release 附件 + 服务器下载区）
+original/
+release/
+build/
+work/
+*.apk
+*.jks
+*.keystore
+# 反编译树
+out/
+smali*/

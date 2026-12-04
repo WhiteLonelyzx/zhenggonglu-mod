@@ -1,0 +1,27 @@
+正公录（cosav）3.0.45 改装包 · 发布说明
+=====================================
+
+成品文件
+  release\Zhenggonglu_cosav_3.0.45_no-ads_sc.apk   6,926,682 字节
+  SHA256  B8C5011A3ACDBE74DD35F7589504F80A949184697C6A5F605CCB82F55BE2E68B
+
+原包
+  original\base.apk                                 6,892,614 字节
+  SHA256  1099F2B382C0176548FB783C52AD59F93576ECA1AB42E6D1A7CDAFB172920041
+
+本次做了三件事
+  1. 去广告  —— 11 处广告/推广/自检组件全部短路（P1~P6、P12~P14）
+  2. 繁转简  —— 界面文案全部转为简体，繁体残留 0
+  3. 优化    —— 去掉 Sentry(580KB)、GA、启动上报、2 秒轮询；开 largeHeap、新桥接、收紧导航白名单
+
+装之前必看
+  * 签名与原版不同，必须卸载原版再装，会清空登录态与已下载内容
+      adb uninstall com.vip.cos
+      adb install -r Zhenggonglu_cosav_3.0.45_no-ads_sc.apk
+  * 应用自带热更新。若之后被热更新拉回原版网页资源，广告会回来，需要重新打补丁
+  * VIP 视频：现在不再显示「VIP抢先看」遮挡页，但能否播放仍取决于账号与服务端
+
+细节看
+  docs\01-逆向分析报告.md
+  docs\02-补丁说明.md
+  README.md

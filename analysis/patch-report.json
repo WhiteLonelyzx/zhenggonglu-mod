@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P1",
+    "status": "ok",
+    "desc": "关闭全部广告位组件 Sh（首页 banner/信息流/播放器/评论区/开屏 全靠它渲染）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P2",
+    "status": "ok",
+    "desc": "关闭播放器内 15 秒广告倒计时遮罩 JI（data-testid=video-player-ad）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P3",
+    "status": "ok",
+    "desc": "关闭播放结束后「续费/赞助」广告弹窗 nL（鲨鲨云推广图 + 5 秒倒计时）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P4",
+    "status": "ok",
+    "desc": "关闭 VIP 专属遮挡页 Iq（VIP 抢先看 / 立即解锁 CTA）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P5",
+    "status": "ok",
+    "desc": "关闭「偵測到廣告攔截」提示弹窗 $Q（同时不再执行拦截检测逻辑）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P6",
+    "status": "ok",
+    "desc": "停用 iframe 事件劫持/诱饵检测（addEventListener 包装器，原用于探测 AdBlock）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P7",
+    "status": "ok",
+    "desc": "关闭 Sentry 上报（DSN 置空，跳过 560KB 的 378+643 chunk 加载与 init）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P8",
+    "status": "ok",
+    "desc": "停用 ZQ 的 2 秒轮询（原会在非 App 环境下把页面重定向到官网）",
+    "file": "work\\out\\assets\\public\\static\\js\\main.9401c36a.js"
+  },
+  {
+    "id": "P9",
+    "status": "ok",
+    "desc": "移除 Google Analytics（gtag.js 远程脚本 + 初始化）",
+    "file": "work\\out\\assets\\public\\index.html"
+  },
+  {
+    "id": "P10",
+    "status": "ok",
+    "desc": "移除 index.html 中的 Sentry DSN 与「主包加载失败→全页重载」的自杀式恢复逻辑（会导致白屏循环）",
+    "file": "work\\out\\assets\\public\\index.html"
+  }
+]
