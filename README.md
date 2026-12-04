@@ -86,6 +86,15 @@ $R='D:\Zhenggonglu-APK-Patch'
 & $PY "$R\tools\verify_apk.py"
 ```
 
+## 发布位置
+
+| 渠道 | 地址 |
+|---|---|
+| 自建服务器（国内快） | <https://lonixbox.xyz/mods/zhenggonglu/> |
+| GitHub 仓库 | <https://github.com/WhiteLonelyzx/zhenggonglu-mod> |
+| GitHub Release | <https://github.com/WhiteLonelyzx/zhenggonglu-mod/releases/tag/v3.0.45-mod> |
+| Gitea（自建） | <https://git.lonixbox.xyz/lonix/zhenggonglu-mod> |
+
 ## 安装
 
 签名与原版不同，**必须先卸载原版**（会清空登录态与本地下载）：
