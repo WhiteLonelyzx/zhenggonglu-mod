@@ -1,11 +1,12 @@
 # 正公录（cosav）APK 改装工程 · 去广告 / 繁转简 / 性能精简
 
 - 包名：`com.vip.cos`（应用名 cosav，Capacitor + React 壳）
-- 版本：**3.0.45**（versionCode 43，minSdk 23 / targetSdk 35）
+- 版本：**3.1.4**（versionCode 44，minSdk 23 / targetSdk 35）｜同时保留 3.0.45 版（versionCode 43）
 - 原始包：`original\base.apk`，6,892,614 字节
 - 原始 SHA256：见 `docs\00-原始包信息.txt`
-- 成品：`release\Zhenggonglu_cosav_3.0.45_no-ads_sc.apk`（6,926,682 字节）
-- 成品 SHA256：`B8C5011A3ACDBE74DD35F7589504F80A949184697C6A5F605CCB82F55BE2E68B`
+- 成品（3.1.4）：`release\Zhenggonglu_cosav_3.1.4_no-ads_sc.apk`（7,045,586 字节）
+- 成品（3.0.45 旧版）：`release\Zhenggonglu_cosav_3.0.45_no-ads_sc_v2.apk`
+- 3.1.4 SHA256：`3262991B1CF59E8B7BEC6816DD6FF45234385B5615F437E4A287CF7884F6CB3D`
 
 ## 目录
 
@@ -28,6 +29,11 @@
 | `analysis\t2s-map.json` | 繁转简对照表（逐条可审） |
 | `docs\01-逆向分析报告.md` | 结构、广告体系、自检机制、性能点 |
 | `docs\02-补丁说明.md` | 每个补丁的前后对比与验证方式 |
+| `docs\03-3.1.4升级说明.md` | **从 OTA 热更新包逆向出 3.1.4 Web 资源并重打包**（API 签名 / AES 密钥 / 新锚点） |
+| `tools\api.js` | 复刻官方 API 客户端（Tokenparam + AES-ECB 解密） |
+| `tools\decrypt_ota.js` | 解密 OTA 热更新包（AES-256-CBC） |
+| `tools\apply_314.py` | 3.1.4 专用补丁脚本（全部锚点用稳定字符串定位） |
+| `tools\verify_314.py` | 3.1.4 成品复核 |
 | `build\` | patched / aligned / signed 中间产物 |
 
 ## 补丁清单（18 条）

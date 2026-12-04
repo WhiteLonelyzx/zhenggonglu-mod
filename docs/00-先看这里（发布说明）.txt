@@ -1,29 +1,40 @@
-正公录（cosav）3.0.45 改装包 · 发布说明
+正公录（cosav）改装包 · 发布说明
 =====================================
 
-成品文件
-  release\Zhenggonglu_cosav_3.0.45_no-ads_sc.apk   6,926,682 字节
-  SHA256  4E6180823A536EC29D1F0E9AA028EAD87CBEC7D3F57C096029B2830CFEE9F294  （v2，2026-12-05 修补强制更新）
+成品（推荐 3.1.4）
+  release\Zhenggonglu_cosav_3.1.4_no-ads_sc.apk   7,045,586 字节
+  SHA256  3262991B1CF59E8B7BEC6816DD6FF45234385B5615F437E4A287CF7884F6CB3D
+
+旧版（3.0.45，功能少一份新加密格式支持）
+  release\Zhenggonglu_cosav_3.0.45_no-ads_sc_v2.apk   6,926,682 字节
+  SHA256  4E6180823A536EC29D1F0E9AA028EAD87CBEC7D3F57C096029B2830CFEE9F294
 
 原包
-  original\base.apk                                 6,892,614 字节
+  original\base.apk                                6,892,614 字节
   SHA256  1099F2B382C0176548FB783C52AD59F93576ECA1AB42E6D1A7CDAFB172920041
 
-本次做了三件事
-  1. 去广告  —— 11 处广告/推广/自检组件全部短路（P1~P6、P12~P14）
-  2. 繁转简  —— 界面文案全部转为简体，繁体残留 0
-  3. 优化    —— 去掉 Sentry(580KB)、GA、启动上报、2 秒轮询；开 largeHeap、新桥接、收紧导航白名单
-  4. 免强制更新 —— P15/P16 关掉 OTA 检查与版本闸门，不再弹「必须更新至 3.1.4」
-                   （注意：因此也拿不到 3.1.4 的新加密格式支持）
+3.1.4 是怎么来的
+  官方没放 APK 直链，3.1.4 只通过 App 内「热更新」下发 Web 资源。
+  本工程复刻了官方 API 客户端（Tokenparam 明文签名 + AES-256-ECB 响应解密），
+  拉下 OTA 包、用 AES-256-CBC（key/iv 硬编码在 bundle 里）解出 zip，
+  拿到 3.1.4 的 main.af39c40f.js，塞回我们自己打好补丁的 APK 壳里。
+  细节见 docs\03-3.1.4升级说明.md
+
+本次做了四件事
+  1. 去广告    —— 11 处广告/推广/自检组件全部短路
+  2. 繁转简    —— 界面文案全部转为简体，繁体残留 0
+  3. 优化      —— 去掉 Sentry、GA、启动上报、2 秒轮询；largeHeap、新桥接、收紧导航白名单
+  4. 免强制更新 —— 关掉 OTA 检查与版本闸门，不会再弹「必须更新至 3.1.4」
 
 装之前必看
   * 签名与原版不同，必须卸载原版再装，会清空登录态与已下载内容
       adb uninstall com.vip.cos
-      adb install -r Zhenggonglu_cosav_3.0.45_no-ads_sc.apk
-  * 应用自带热更新。若之后被热更新拉回原版网页资源，广告会回来，需要重新打补丁
-  * VIP 视频：现在不再显示「VIP抢先看」遮挡页，但能否播放仍取决于账号与服务端
+      adb install -r Zhenggonglu_cosav_3.1.4_no-ads_sc.apk
+  * 装 3.1.4 会覆盖已装的 3.0.45（versionCode 44 > 43），但签名相同仍需先卸载原版官方包
+  * VIP 视频：不再显示「VIP抢先看」遮挡页，但能否播放仍取决于账号与服务端
 
 细节看
   docs\01-逆向分析报告.md
   docs\02-补丁说明.md
+  docs\03-3.1.4升级说明.md
   README.md

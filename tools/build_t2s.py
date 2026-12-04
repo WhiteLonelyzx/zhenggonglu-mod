@@ -14,7 +14,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 from opencc import OpenCC
 
 ROOT = r'D:\Zhenggonglu-APK-Patch'
-OUT = os.path.join(ROOT, 'work', 'out')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'work', 'out')
 cc = OpenCC('t2s')
 
 WORDS = [
